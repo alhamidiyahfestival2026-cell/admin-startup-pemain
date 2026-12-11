@@ -1,128 +1,353 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Startup Futsal Ahafest 2026</title>
+<meta name="robots" content="noindex">
+<title>Admin Futsal AHA FEST 2026</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: system-ui, Arial, sans-serif; background: #0b3d2e; color: #14231d; padding: 16px; }
-  main { max-width: 640px; margin: 0 auto; }
-  header { color: #fff; text-align: center; padding: 20px 0; }
-  header h1 { font-size: 1.6rem; text-transform: uppercase; letter-spacing: 1px; }
-  header p { opacity: .8; margin-top: 6px; font-size: .9rem; }
-  section { background: #fff; border-radius: 12px; padding: 16px; margin-bottom: 14px; }
-  h2 { font-size: 1.05rem; margin-bottom: 10px; color: #0b3d2e; }
-  label { display: block; font-weight: 600; font-size: .9rem; margin-bottom: 10px; }
-  input { width: 100%; min-width: 0; padding: 10px; font-size: 16px; border: 1px solid #b9c8c1; border-radius: 8px; margin-top: 4px; }
-  input:focus { outline: 2px solid #f4b400; border-color: transparent; }
-  .row { display: grid; grid-template-columns: 24px 1fr 84px; gap: 8px; align-items: center; margin-bottom: 8px; }
-  .row input { margin-top: 0; }
-  .row.head { font-size: .75rem; font-weight: 700; color: #5b6f66; }
-  button { width: 100%; padding: 14px; font-size: 1rem; font-weight: 700; border: 0; border-radius: 10px; background: #f4b400; cursor: pointer; }
-  button:disabled { opacity: .6; cursor: wait; }
-  #status { display: none; padding: 12px; border-radius: 8px; margin: 12px 0; font-weight: 600; text-align: center; }
-  #status.ok { display: block; background: #d9f5e3; color: #11602f; }
-  #status.err { display: block; background: #fde2e1; color: #8f1d17; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, Arial, sans-serif; background: #0b3d2e; color: #14231d; padding: 16px; }
+main { max-width: 680px; margin: auto; }
+h1 { color: white; text-align: center; font-size: 1.4rem; padding: 18px 0; }
+h2 { color: #0b3d2e; font-size: 1.05rem; margin-bottom: 12px; }
+section { background: white; border-radius: 12px; padding: 15px; margin-bottom: 15px; }
+[hidden] { display: none !important; }
+label { display: block; font-weight: 600; font-size: .9rem; margin-bottom: 12px; }
+input, select { width: 100%; min-width: 0; padding: 11px; font-size: 16px; border: 1px solid #b9c8c1; border-radius: 8px; margin-top: 5px; background: white; }
+.table-wrap { overflow-x: auto; width: 100%; }
+table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+th, td { padding: 8px 4px; border-bottom: 1px solid #e3ebe7; text-align: center; }
+td.kiri, th.kiri { text-align: left; }
+td input { width: 55px; padding: 9px 3px; margin: 0; text-align: center; }
+small { display: block; color: #5b6f66; font-size: .75rem; margin-top: 4px; }
+button { width: 100%; padding: 13px; font-size: 1rem; font-weight: 700; border: 0; border-radius: 10px; background: #f4b400; color: #14231d; cursor: pointer; margin-top: 10px; }
+button:disabled { opacity: .6; cursor: wait; }
+button.secondary { background: #e7efeb; }
+#status { position: sticky; bottom: 8px; padding: 12px; border-radius: 8px; font-weight: 600; text-align: center; background: white; }
+#status:empty { display: none; }
+#status.ok { background: #d9f5e3; color: #11602f; }
+#status.err { background: #fde2e1; color: #8f1d17; }
+.akun { color: white; text-align: center; font-size: .8rem; margin-bottom: 12px; }
+@media(max-width: 420px) {
+  body { padding: 10px; }
+  section { padding: 11px; }
+  table { font-size: .78rem; }
+  td input { width: 45px; }
+}
 </style>
 </head>
+
 <body>
 <main>
-  <header>
-    <h1>Startup Futsal Ahafest 2026</h1>
-    <p>Form pendaftaran pemain. Satu tim cukup kirim sekali.</p>
-  </header>
 
-  <form id="form">
+<h1>Admin Futsal AHA FEST 2026</h1>
+
+<form id="login">
+  <section>
+    <h2>Login Panitia</h2>
+    <label>
+      PIN Panitia
+      <input id="pin" type="password" placeholder="Masukkan PIN" required autocomplete="current-password">
+    </label>
+    <button type="submit">Masuk</button>
+  </section>
+</form>
+
+<div id="panel" hidden>
+
+  <div class="akun">ADMIN FUTSAL AHA FEST 2026</div>
+
+  <form id="catat">
     <section>
-      <label>Nama Tim<input id="tim" maxlength="50" required></label>
-      <label>Official<input id="official" maxlength="80" required></label>
+      <h2>Input Hasil Pertandingan</h2>
+
+      <label>
+        Pertandingan
+        <input id="laga" maxlength="80" placeholder="Contoh: Garuda vs Elang - Penyisihan" required>
+      </label>
+
+      <label>
+        Pilih Tim
+        <select id="tim" required></select>
+      </label>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="kiri">Pemain</th>
+              <th>Gol</th>
+              <th>Kuning</th>
+              <th>Merah</th>
+            </tr>
+          </thead>
+          <tbody id="pemain"></tbody>
+        </table>
+      </div>
+
+      <small>
+        Masukkan tambahan statistik pertandingan ini saja.
+        Untuk koreksi, gunakan angka minus. Contoh: -1.
+      </small>
+
+      <button type="submit">Simpan Hasil</button>
     </section>
-    <section>
-      <h2>Pemain Pertama (wajib 5)</h2>
-      <div id="inti"></div>
-    </section>
-    <section>
-      <h2>Pemain Cadangan (maks. 9)</h2>
-      <div id="cadangan"></div>
-    </section>
-    <div id="status" role="alert"></div>
-    <button id="kirim" type="submit">Kirim Data Tim</button>
   </form>
+
+  <section>
+    <h2>Rekap Statistik Tim</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="kiri">Tim</th>
+            <th>Gol</th>
+            <th>Kuning</th>
+            <th>Merah</th>
+          </tr>
+        </thead>
+        <tbody id="rekap"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Top Pencetak Gol</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="kiri">Nama Pemain</th>
+            <th>Gol</th>
+          </tr>
+        </thead>
+        <tbody id="skor"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <button id="muat" type="button" class="secondary">Muat Ulang Data</button>
+  <button id="keluar" type="button" class="secondary">Keluar Admin</button>
+
+</div>
+
+<div id="status" role="alert" aria-live="polite"></div>
+
 </main>
 
 <script>
-// Data dikirim ke serverless function Vercel, yang meneruskannya ke Google Apps Script
-const API_URL = "/api/submit";
+const API_URL = "/api/admin";
 
-function buatBaris(id, jumlah, wajib) {
-  let html = '<div class="row head"><span>No</span><span>Nama Punggung</span><span>No Punggung</span></div>';
-  for (let i = 1; i <= jumlah; i++) {
-    const r = wajib ? "required" : "";
-    html += `<div class="row"><span>${i}</span>
-      <input class="nama" maxlength="40" aria-label="Nama punggung ${id} ${i}" ${r}>
-      <input class="nomor" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" aria-label="Nomor punggung ${id} ${i}" ${r}>
-    </div>`;
+const $ = id => document.getElementById(id);
+
+let pin = "";
+let pemain = [];
+
+function pesan(teks, jenis = "") {
+  $("status").textContent = teks;
+  $("status").className = jenis;
+}
+
+async function kirim(isi) {
+  const res = await fetch(API_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ ...isi, pin })
+  });
+
+  if (!res.ok) {
+    throw new Error("Server tidak dapat dihubungi (" + res.status + ").");
   }
-  document.getElementById(id).innerHTML = html;
-}
-buatBaris("inti", 5, true);
-buatBaris("cadangan", 9, false);
 
-function ambilPemain(id, status) {
-  return [...document.querySelectorAll(`#${id} .row:not(.head)`)]
-    .map(row => ({
-      status,
-      nama: row.querySelector(".nama").value.trim(),
-      nomor: row.querySelector(".nomor").value.trim()
-    }))
-    .filter(p => p.nama || p.nomor);
-}
+  const hasil = await res.json();
 
-const form = document.getElementById("form");
-const statusBox = document.getElementById("status");
-const tombol = document.getElementById("kirim");
+  if (!hasil.ok) {
+    throw new Error(hasil.error || "Terjadi kesalahan.");
+  }
 
-function pesan(teks, jenis) {
-  statusBox.textContent = teks;
-  statusBox.className = jenis;
+  if (!Array.isArray(hasil.pemain)) {
+    throw new Error("Format data pemain tidak valid.");
+  }
+
+  pemain = hasil.pemain;
+  tampil();
+  return hasil;
 }
 
-form.addEventListener("submit", async e => {
-  e.preventDefault();
-  const data = {
-    tim: document.getElementById("tim").value.trim(),
-    official: document.getElementById("official").value.trim(),
-    pemain: [...ambilPemain("inti", "Inti"), ...ambilPemain("cadangan", "Cadangan")]
-  };
+function sel(tr, teks, kelas) {
+  const td = tr.insertCell();
+  td.textContent = teks;
+  if (kelas) td.className = kelas;
+  return td;
+}
 
-  if (!data.tim || !data.official) return pesan("Nama tim dan official wajib diisi.", "err");
-  if (data.pemain.filter(p => p.status === "Inti").length < 5) return pesan("Pemain pertama harus 5 orang.", "err");
-  if (data.pemain.some(p => !p.nama || !p.nomor)) return pesan("Nama dan nomor punggung harus diisi berpasangan.", "err");
-  const nomor = data.pemain.map(p => Number(p.nomor));
-  if (new Set(nomor).size !== nomor.length) return pesan("Ada nomor punggung yang dobel.", "err");
+function tampil() {
+  const semuaTim = [...new Set(pemain.map(p => p.tim))].sort();
+  const dipilih = $("tim").value;
 
-  tombol.disabled = true;
-  tombol.textContent = "Mengirim...";
-  pesan("", "");
-  try {
-    const res = await fetch(API_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(data)
+  $("tim").replaceChildren(...semuaTim.map(t => new Option(t, t)));
+
+  if (semuaTim.includes(dipilih)) {
+    $("tim").value = dipilih;
+  }
+
+  tampilPemain();
+
+  $("rekap").replaceChildren();
+
+  semuaTim.forEach(t => {
+    const tr = $("rekap").insertRow();
+    const anggota = pemain.filter(p => p.tim === t);
+
+    sel(tr, t, "kiri");
+
+    ["gol", "kuning", "merah"].forEach(k => {
+      sel(tr, anggota.reduce((a, p) => a + Number(p[k]), 0));
     });
-    let hasil;
-    try { hasil = await res.json(); } catch { throw new Error("Respons server tidak valid"); }
-    if (!hasil.ok) throw new Error(hasil.error || "Terjadi kesalahan");
-    form.reset();
-    pesan(`Data tim ${data.tim} berhasil dikirim!`, "ok");
+  });
+
+  $("skor").replaceChildren();
+
+  pemain
+    .filter(p => p.gol > 0)
+    .sort((a, b) => b.gol - a.gol)
+    .forEach(p => {
+      const tr = $("skor").insertRow();
+      sel(tr, p.nama + " (" + p.tim + ")", "kiri");
+      sel(tr, p.gol);
+    });
+}
+
+function tampilPemain() {
+  $("pemain").replaceChildren();
+
+  pemain
+    .filter(p => p.tim === $("tim").value)
+    .forEach(p => {
+      const tr = $("pemain").insertRow();
+
+      tr.dataset.nomor = p.nomor;
+
+      const nama = sel(tr, p.nomor + ". " + p.nama, "kiri");
+
+      const info = document.createElement("small");
+
+      info.textContent =
+        p.status + " · Total G" + p.gol +
+        " K" + p.kuning + " M" + p.merah;
+
+      nama.append(info);
+
+      ["gol", "kuning", "merah"].forEach(k => {
+        const input = document.createElement("input");
+
+        Object.assign(input, {
+          type: "number",
+          step: 1,
+          value: "",
+          placeholder: "0",
+          name: k
+        });
+
+        input.setAttribute("aria-label", k + " " + p.nama);
+
+        tr.insertCell().append(input);
+      });
+    });
+}
+
+async function jalankan(tombol, kerja, sukses) {
+  tombol.disabled = true;
+  pesan("Memproses...", "ok");
+
+  try {
+    await kerja();
+    pesan(sukses, "ok");
   } catch (err) {
-    pesan("Gagal kirim: " + err.message, "err");
+    pesan("Gagal: " + err.message, "err");
   } finally {
     tombol.disabled = false;
-    tombol.textContent = "Kirim Data Tim";
   }
+}
+
+$("login").addEventListener("submit", e => {
+  e.preventDefault();
+
+  pin = $("pin").value.trim();
+
+  if (!pin) {
+    return pesan("Masukkan PIN terlebih dahulu.", "err");
+  }
+
+  jalankan(
+    e.submitter,
+    async () => {
+      await kirim({ aksi: "ambil" });
+      $("login").hidden = true;
+      $("panel").hidden = false;
+    },
+    "Berhasil masuk."
+  );
+});
+
+$("tim").addEventListener("change", tampilPemain);
+
+$("muat").addEventListener("click", e => {
+  jalankan(
+    e.currentTarget,
+    () => kirim({ aksi: "ambil" }),
+    "Data terbaru berhasil dimuat."
+  );
+});
+
+$("keluar").addEventListener("click", () => {
+  pin = "";
+  pemain = [];
+
+  $("pin").value = "";
+  $("login").hidden = false;
+  $("panel").hidden = true;
+
+  pesan("Kamu telah keluar dari admin.", "ok");
+});
+
+$("catat").addEventListener("submit", e => {
+  e.preventDefault();
+
+  const catatan = [...$("pemain").rows]
+    .map(tr => {
+      const c = { nomor: tr.dataset.nomor };
+
+      tr.querySelectorAll("input").forEach(input => {
+        c[input.name] = Number(input.value || 0);
+      });
+
+      return c;
+    })
+    .filter(c => c.gol || c.kuning || c.merah);
+
+  if (!catatan.length) {
+    return pesan("Belum ada gol atau kartu yang diisi.", "err");
+  }
+
+  jalankan(
+    e.submitter,
+    async () => {
+      await kirim({
+        aksi: "catat",
+        tim: $("tim").value,
+        laga: $("laga").value.trim(),
+        catatan
+      });
+
+      $("catat").reset();
+      tampilPemain();
+    },
+    "Hasil pertandingan berhasil disimpan."
+  );
 });
 </script>
+
 </body>
 </html>
